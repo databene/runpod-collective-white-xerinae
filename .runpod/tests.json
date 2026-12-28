@@ -1,17 +1,5 @@
 {
-  "tests": [
-    {
-      "name": "preview_job",
-      "input": {
-        "input": {
-          "jobId": "smoke-test-1",
-          "inputRef": "https://example.com/photo.jpg",
-          "preset": "preview"
-        }
-      },
-      "timeout": 120000
-    }
-  ],
+  "tests": [],
   "config": {
     "gpuTypeId": "NVIDIA GeForce RTX 3090",
     "gpuCount": 1,

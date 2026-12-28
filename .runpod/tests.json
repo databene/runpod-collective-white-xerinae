@@ -1,11 +1,15 @@
 {
   "tests": [
     {
-      "name": "basic_test",
+      "name": "preview_job",
       "input": {
-        "name": "John Doe"
+        "input": {
+          "jobId": "smoke-test-1",
+          "inputRef": "https://example.com/photo.jpg",
+          "preset": "preview"
+        }
       },
-      "timeout": 10000
+      "timeout": 120000
     }
   ],
   "config": {

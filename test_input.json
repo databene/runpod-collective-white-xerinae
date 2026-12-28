@@ -1,5 +1,7 @@
 {
   "input": {
-    "name": "John Doe"
+    "jobId": "smoke-test-1",
+    "inputRef": "https://example.com/photo.jpg",
+    "preset": "preview"
   }
 }

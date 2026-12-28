@@ -1,15 +1,16 @@
 FROM python:3.11-slim
 
 WORKDIR /app
-COPY handler.py .
-# Milestone 1 (plomberie): image légère runpod seulement, pour valider le
-# contrat de bout en bout sur l'endpoint. Les deps lourdes (torch CUDA,
-# diffusers, poids HF) arrivent avec le jalon génération réelle.
-RUN pip install --no-cache-dir runpod
+COPY handler.py i2v_models.py output.py requirements.txt ./
+# ffmpeg is what packs the generated frames into an h264 mp4.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends ffmpeg \
+ && rm -rf /var/lib/apt/lists/* \
+ && pip install --no-cache-dir -r requirements.txt
 
-# Pas de warmup tant que le module modèle n'est pas intégré.
+# Warmup stays off until the first CUDA image build confirms weight download
+# times; the deployed image runs simulated so the endpoint contract holds.
 ENV RUNPOD_WARMUP=0
-# Jalon 1 en mode simulé (pas de poids HF à télécharger).
 ENV I2V_SIMULATED=1
 # La fonction est passée directement (le SDK ne résout pas les chaînes "module:attr").
 CMD ["python", "-c", "import handler, runpod; runpod.serverless.start({'handler': handler.handler})"]

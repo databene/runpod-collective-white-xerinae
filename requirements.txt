@@ -1,1 +1,9 @@
 runpod
+torch>=2.4
+diffusers>=0.35
+transformers
+accelerate
+imageio[ffmpeg]
+pillow
+requests
+boto3

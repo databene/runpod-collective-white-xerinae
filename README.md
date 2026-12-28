@@ -3,7 +3,6 @@
 ---
 
 This repository serves as a starting point for creating your own custom RunPod Serverless worker. It provides a basic structure and configuration that you can build upon.
-Test Build
 
 ---
 
